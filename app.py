@@ -316,39 +316,6 @@ else:
         width="stretch"
     )
 
-# ----------------------------------------------------
-# AI Recommendation
-# ----------------------------------------------------
-
-st.header("🧠 AI Recommendation")
-
-summary = dataset_summary(working_df)
-
-score = 100
-
-score -= summary["missing"] * 0.05
-
-score -= summary["duplicates"] * 0.2
-
-score = max(0, round(score))
-
-if score >= 90:
-
-    st.success(
-        "Dataset Quality : Excellent\n\nRecommended for dashboard generation and predictive analytics."
-    )
-
-elif score >= 70:
-
-    st.warning(
-        "Dataset Quality : Good\n\nMinor cleaning is recommended before advanced analytics."
-    )
-
-else:
-
-    st.error(
-        "Dataset Quality : Poor\n\nClean the dataset before visualization."
-    )
 
 
 # ----------------------------------------------------

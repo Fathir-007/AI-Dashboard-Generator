@@ -11,14 +11,14 @@ def fill_missing_values(df):
 
     for col in df.columns:
 
-        if df[col].dtype == "object":
+        if pd.api.types.is_numeric_dtype(df[col]):
 
-            if not df[col].mode().empty:
-                df[col] = df[col].fillna(df[col].mode()[0])
+            df[col] = df[col].fillna(df[col].mean())
 
         else:
 
-            df[col] = df[col].fillna(df[col].mean())
+            if not df[col].mode().empty:
+                df[col] = df[col].fillna(df[col].mode()[0])
 
     return df
 
